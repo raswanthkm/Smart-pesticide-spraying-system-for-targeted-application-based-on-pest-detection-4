@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Pesticide Sprayer — Premium Demo</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="bg"></div>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">🌿</div>
+      <div class="title">
+        <h1>Smart Pesticide Sprayer</h1>
+        <p class="subtitle">Targeted spraying with on-device pest detection</p>
+      </div>
+    </div>
+    <nav class="menu">
+      <a href="#demo">Demo</a>
+      <a href="#how">How it works</a>
+      <a href="#safety">Safety</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section id="hero" class="hero card glass">
+      <div class="hero-text">
+        <h2>Precision spraying, less chemicals, healthier crops.</h2>
+        <p>Upload a leaf image. Our demo simulates detection and recommends a pesticide based on the detected pest.</p>
+        <ul class="bullets">
+          <li>Real-time detection (simulated)</li>
+          <li>On-device logic — GitHub Pages compatible</li>
+          <li>Pest ↔ pesticide recommendation</li>
+        </ul>
+      </div>
+      <div class="hero-cta">
+        <a class="btn primary" href="#demo">Try the live demo</a>
+      </div>
+    </section>
+
+    <section id="demo" class="grid-2">
+      <div class="card glass">
+        <h3 class="card-title">1) Upload image</h3>
+        <p class="muted">Supported formats: JPG/PNG</p>
+        <label class="filedrop" for="imgInput">
+          <input id="imgInput" type="file" accept="image/*" />
+          <span>Click to choose or drop an image here</span>
+        </label>
+        <div id="previewBox" class="preview muted">No image selected</div>
+        <div class="actions">
+          <button class="btn primary" onclick="detectImage()">Run Detection</button>
+          <button class="btn" onclick="resetDemo()">Reset</button>
+        </div>
+      </div>
+
+      <div class="card glass">
+        <h3 class="card-title">2) Results</h3>
+        <div id="resultPanel" class="result-panel">
+          <div class="empty muted">Results will appear here after detection.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="how" class="grid-3">
+      <div class="card glass">
+        <h4 class="card-title">Data</h4>
+        <p>RGB images of leaves with annotations. Augment with flips, rotations, and color jitter to improve robustness.</p>
+      </div>
+      <div class="card glass">
+        <h4 class="card-title">Model</h4>
+        <p>Edge-friendly detector (e.g., YOLOv5n/YOLOv8n or MobileNet-SSD). Quantize to INT8 for low-latency inference.</p>
+      </div>
+      <div class="card glass">
+        <h4 class="card-title">Control</h4>
+        <p>Map detections to boom/nozzle zones and actuate solenoids. Log GPS, time, pest class, and dose.</p>
+      </div>
+    </section>
+
+    <section id="safety" class="card glass">
+      <h4 class="card-title">Pesticide guidance & safety</h4>
+      <ul class="muted bullets">
+        <li>Always follow local regulations and product labels.</li>
+        <li>Prefer Integrated Pest Management (IPM): monitoring, thresholds, and rotation of modes of action.</li>
+        <li>Use PPE and avoid spraying during wind or near water bodies and pollinators.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div>© <span id="year"></span> Smart Pesticide Sprayer — ML College Project</div>
+    <div class="links">
+      <a href="#hero">Top</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
